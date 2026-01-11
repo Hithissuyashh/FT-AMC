@@ -1,0 +1,21 @@
+# C / Build
+build/
+*.o
+*.out
+ft_amc
+
+# Python
+__pycache__/
+venv/
+*.pyc
+
+# Node / UI
+node_modules/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.log
