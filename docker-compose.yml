@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  backend:
+    image: ft-amc-backend
+    ports:
+      - "8000:8000"
+    networks:
+      - ft-amc-network
+  ui:
+    image: ft-amc-ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - ft-amc-network
+networks:
+  ft-amc-network:
+    driver: bridge

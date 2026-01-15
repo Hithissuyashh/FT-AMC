@@ -1,0 +1,11 @@
+FROM python:3.10-slim
+WORKDIR /app
+# Copy backend
+COPY control_center /app/control_center
+COPY ft_amc /app/ft_amc
+# Install Python dependencies
+RUN pip install --no-cache-dir fastapi uvicorn websockets
+# Make ft_amc executable
+RUN chmod +x /app/ft_amc
+EXPOSE 8000
+CMD ["python", "-m", "uvicorn", "control_center.app:app", "--host", "0.0.0.0", "--port", "8000"]

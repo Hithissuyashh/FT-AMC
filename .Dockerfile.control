@@ -1,0 +1,15 @@
+@'
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Copy control center code
+COPY control_center /app/control_center
+
+# Install Python dependencies
+RUN pip install --no-cache-dir fastapi uvicorn websockets
+
+EXPOSE 8000
+
+CMD ["uvicorn", "control_center.app:app", "--host", "0.0.0.0", "--port", "8000"]
+'@ | Set-Content -Path Dockerfile.control -Encoding ASCII
